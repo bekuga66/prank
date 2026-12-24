@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:#0e1621;color:#e0e0e0;display:flex;align-items:center;
+    justify-content:center;min-height:100vh;padding:20px}
+  .card{width:100%;max-width:360px;background:#17212b;border-radius:16px;
+    padding:28px 22px;box-shadow:0 12px 40px rgba(0,0,0,.6);border:1px solid #2b3a48}
+  .gift{width:140px;height:140px;margin:0 auto 16px;border-radius:20px;
+    background:#0e1621;display:flex;align-items:center;justify-content:center;
+    font-size:72px;transition:all .6s ease}
+  .gift.gone{opacity:0;transform:scale(.3) rotate(20deg);filter:blur(6px)}
+  h1{font-size:19px;text-align:center;margin-bottom:6px}
+  .sub{font-size:13px;color:#8a9aa8;text-align:center;margin-bottom:20px}
+  .floor{text-align:center;font-size:28px;font-weight:800;color:#ffb300;margin-bottom:16px}
+  .floor.gone{opacity:.15;text-decoration:line-through}
+  button{width:100%;padding:13px;background:#2AABEE;border:none;border-radius:10px;
+    color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+  button:active{background:#1e8bc4}
+  .note{font-size:11px;color:#5a6a78;text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="gift" id="gift">🐸</div>
+  <h1 id="title">Plush Pepe</h1>
+  <p class="sub" id="sub">Legendary · в коллекции</p>
+  <div class="floor" id="floor">125 000 <small>Stars</small></div>
+  <button id="btn" onclick="vanish()">Проверить подарок</button>
+  <div class="note" id="note">Ничего не передаётся — это пранк</div>
+</div>
+<script>
+  function vanish(){
+    const gift  = document.getElementById('gift');
+    const floor = document.getElementById('floor');
+    const title = document.getElementById('title');
+    const sub   = document.getElementById('sub');
+    const btn   = document.getElementById('btn');
+    const note  = document.getElementById('note');
+    btn.disabled = true; btn.textContent = 'Проверка…';
+    setTimeout(() => {
+      gift.classList.add('gone');
+      floor.classList.add('gone');
+      setTimeout(() => {
+        gift.textContent = '❓';
+        gift.classList.remove('gone');
+        title.textContent = 'Подарок исчез';
+        sub.textContent = 'NFT не найден в коллекции';
+        floor.innerHTML = '0 <small>Stars</small>';
+        floor.classList.remove('gone');
+        btn.textContent = 'Вернуть подарок';
+        btn.disabled = false;
+        btn.onclick = restore;
+        note.textContent = 'Это пранк — подарок на месте, ничего не ушло';
+      }, 700);
+    }, 800);
+  }
+  function restore(){
+    const gift  = document.getElementById('gift');
+    const floor = document.getElementById('floor');
+    const title = document.getElementById('title');
+    const sub   = document.getElementById('sub');
+    const btn   = document.getElementById('btn');
+    const note  = document.getElementById('note');
+    gift.textContent = '🐸';
+    title.textContent = 'Plush Pepe';
+    sub.textContent = 'Legendary · в коллекции';
+    floor.innerHTML = '125 000 <small>Stars</small>';
+    btn.textContent = 'Проверить подарок';
+    btn.onclick = vanish;
+    note.textContent = 'Ничего не передаётся — это пранк';
+  }
+</script>
+</body>
+</html>
